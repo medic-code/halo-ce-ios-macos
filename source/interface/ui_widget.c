@@ -692,6 +692,7 @@ struct widget_instance;
 #include "mcc_menu_preview.h" /* port: port/linux/game/mcc_menu_preview.c */
 #include "mcc_menu_text.h" /* port: port/linux/game/mcc_menu_text.c */
 #include "mcc_maps.h" /* port: port/linux/game/mcc_maps.h */
+#include "matchmaking.h" /* port: port/linux/game/matchmaking.c */
 /* port: port/linux/game/menu_functions.c: a text's colour in place of its
 own (the server browser's pings) */
 boolean pc_menu_text_color(struct widget_instance *widget, real_argb_color *color);
@@ -4946,7 +4947,8 @@ void network_game_reset_to_pregame_ui(
 	{
 		/* port: network_game_server_port_cooperative_won has already set up a co-op host's next level.
 		The host gets the same lobby as a client, and its START NOW starts that level. */
-		if (global_network_game_server_get() && !ui_network_server_hosting_cooperative())
+		/* port: a matchmade game's host picks no map: its lobby, whose countdown runs */
+		if (global_network_game_server_get() && !ui_network_server_hosting_cooperative() && !matchmaking_game_locked())
 		{
 			extern boolean pc_menu_new_game_apply(void);
 

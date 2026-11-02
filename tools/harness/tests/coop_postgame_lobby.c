@@ -19,6 +19,7 @@ static boolean custom_edition_maps_level_campaign(char const *name) { return cam
 static boolean network_game_is_splitscreen_local(void) { return splitscreen; }
 static boolean network_game_is_quickstart_local(void) { return quickstart; }
 static boolean mcc_ui_network_restart_pregame(void) { return restart; }
+static boolean matchmaking_game_locked(void) { return FALSE; }
 static char const *pc_menus_screen(char const *name) { return name; }
 static void ui_widgets_close_all(void) { closed++; }
 static void network_game_server_pause_countdown(void *server, boolean pause) { paused = pause; }
