@@ -416,6 +416,7 @@ static char const *const port_function_names[] =
 	"port map vote open", "port map vote choose",
 	"port controller clear", "port controller cancel",
 	"port team red", "port team blue",
+	"port matchmaking back",
 };
 
 /* the PC version's game data functions that the Xbox's have not, from
